@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Lion Feature Identifier</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .lion-container {
+            position: relative;
+            width: 400px;
+            height: 300px;
+            margin: 20px auto;
+        }
+        #lion-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border: 3px solid #d35400;
+            border-radius: 5px;
+        }
+        .hotspot {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: rgba(255, 165, 0, 0.3);
+            border: 2px dashed #d35400;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .hotspot:hover {
+            background: rgba(255, 165, 0, 0.7);
+            transform: scale(1.2);
+        }
+        .info-box {
+            position: absolute;
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+            width: 180px;
+            display: none;
+            z-index: 100;
+        }
+        .hotspot.active .info-box {
+            display: block;
+        }
+        /* Lion feature positions */
+        .mane { top: 30px; left: 150px; width: 80px; height: 80px; }
+        .nose { top: 120px; left: 190px; }
+        .paws { bottom: 40px; left: 170px; width: 100px; height: 40px; border-radius: 20px; }
+        .tail { bottom: 80px; right: 50px; width: 20px; height: 60px; border-radius: 10px; }
+        
+        h1 { color: #d35400; }
+        .feature-name { font-weight: bold; color: #d35400; }
+    </style>
+</head>
+<body>
+    <h1>Lion Feature Identifier</h1>
+    <p>Click on the highlighted areas to identify lion features</p>
+    
+    <div class="lion-container">
+        <img id="lion-image" src="https://images.unsplash.com/photo-1534188753412-3e26d0d618d6?w=400&h=300&fit=crop" alt="Lion">
+        
+        <!-- Mane -->
+        <div class="hotspot mane" onclick="this.classList.toggle('active')">
+            <div class="info-box" style="top: -100px; left: -30px;">
+                <span class="feature-name">Mane</span>
+            </div>
+        </div>
+        
+        <!-- Nose -->
+        <div class="hotspot nose" onclick="this.classList.toggle('active')">
+            <div class="info-box" style="top: 50px; left: -80px;">
+                <span class="feature-name">Nose</span>
+            </div>
+        </div>
+        
+        <!-- Paws -->
+        <div class="hotspot paws" onclick="this.classList.toggle('active')">
+            <div class="info-box" style="bottom: 100px; left: -40px;">
+                <span class="feature-name">Paws</span>
+            </div>
+        </div>
+        
+        <!-- Tail -->
+        <div class="hotspot tail" onclick="this.classList.toggle('active')">
+            <div class="info-box" style="bottom: 150px; right: 40px;">
+                <span class="feature-name">Body</span>
+            </div>
+        </div>
+    </div>
+    
+    <p><small>Click on any highlighted feature to learn about lions</small></p>
+</body>
+</html>
